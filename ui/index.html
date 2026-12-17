@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/style.css"><title>婴儿达芬奇 · 多轨剪辑台</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/logo.svg" alt=""><b>婴儿达芬奇</b><small>多轨剪辑</small></div>
+  <button id="projects" class="plain" title="切换、新建或复制工程"><i data-i="folder"></i>工程<i data-i="down"></i></button>
+  <div class="project"><button id="rename" title="修改工程名称"><span id="name">正在载入…</span><i data-i="pen"></i></button></div>
+  <div class="status"><button id="history" title="查看版本记录"><i data-i="clock"></i><span id="saved">正在连接</span></button>
+  <button id="help" title="使用说明和快捷键" aria-label="使用说明和快捷键"><i data-i="help"></i></button>
+  <button class="primary" id="export"><i data-i="upload"></i><span>导出</span></button></div>
+</header>
+<main>
+<aside class="shelf panel" id="shelf">
+ <div class="bar"><h2>素材库 <small id="total"></small></h2><button id="import" class="import"><i data-i="plus"></i>导入素材</button><input id="files" type="file" multiple hidden accept="video/*,audio/*,.mkv,.m4a,.mts,.mov"></div>
+ <div class="filter" id="filter"><button data-kind="all" class="on">全部</button><button data-kind="video">视频</button><button data-kind="audio">音频</button></div>
+ <div id="library" class="section"></div>
+ <div class="drop"></div>
+ <div class="shelfFoot" id="importLabel"><i data-i="inbox"></i> 双击添加，或拖到指定轨道</div>
+</aside>
+<section class="monitor panel" id="monitor">
+ <div class="bar slim"><div class="live"><span class="led"></span><span id="engine">预览</span></div>
+ <div class="viewMenu">
+ <select id="ratio" aria-label="工程画幅" title="画幅，自动居中裁切"><option>20:9</option><option>16:9</option><option>9:16</option><option>1:1</option></select>
+ <select id="fps" aria-label="帧率" title="工程帧率"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option><option value="50">50 fps</option><option value="60">60 fps</option></select>
+ <select id="previewQ" title="预览长边像素，不影响导出" aria-label="预览精度"><option value="960">流畅</option><option value="1440" selected>高清</option><option value="1920">精细</option></select><button id="compare" title="查看调色前后分屏，按住 A 查看原始颜色"><i data-i="compare"></i>对比</button></div></div>
+ <div id="stage">
+ <div id="picture"><canvas id="surface" width="1280" height="576"></canvas><canvas id="letter"></canvas><div id="compareLabels"><span>原色</span><span>调色后</span></div></div>
+ <button id="empty" hidden><i data-i="plus"></i><b>添加第一个镜头</b><span>从左侧素材库选择视频，或点击这里导入</span></button>
+ <div id="busy" hidden>正在读取素材</div>
+ <div id="sourceTitle"></div>
+ </div>
+ <div id="transport">
+ <input type="range" min="0" max="10000" step="1" aria-label="播放位置" id="scrub">
+ <div class="playrow">
+ <div class="times"><span id="tc">00:00:00</span><span id="dur">/ 00:00:00</span></div>
+ <div class="buttons"><button id="home" title="回到片头"><i data-i="first"></i></button><button id="prev" title="上一帧（←）"><i data-i="back"></i></button><button id="play" aria-label="播放或暂停" title="播放或暂停（空格）"><i data-i="play"></i></button><button id="next" title="下一帧（→）"><i data-i="forward"></i></button><button id="end" title="最后一帧"><i data-i="last"></i></button></div>
+ <div class="buttons right"><span id="meter" title="立体声峰值"><b></b><b></b></span><button id="mute" title="仅预览静音"><i data-i="sound"></i></button><button id="full" title="全屏预览"><i data-i="full"></i></button></div></div></div>
+</section>
+<aside class="panel props">
+ <div class="tabs" id="tabs"><button data-tab="motion" class="on">画面</button><button data-tab="grade">调色</button><button data-tab="effects">效果</button><button data-tab="title">文字</button><button data-tab="sound">音频</button></div>
+ <div class="editHead"><div id="target">未选中片段</div><button id="reset" title="重置当前面板"><i data-i="reset"></i>重置</button></div>
+ <div id="tools"></div>
+</aside>
+</main>
+<section class="timeline panel" id="timeline">
+ <div class="toolbar"><div class="toolsleft">
+ <button id="undo" title="撤销 Ctrl Z"><i data-i="undo"></i></button><button id="redo" title="重做 Ctrl Y"><i data-i="redo"></i></button><em></em>
+ <button id="split" title="在播放头处分割（S）"><i data-i="cut"></i>分割</button>
+ <button id="duplicate" title="复制当前片段"><i data-i="copy"></i>复制</button>
+ <button id="remove" title="从时间线移除选中片段（Delete）"><i data-i="trash"></i>移除</button>
+ <button id="timing" title="按帧定位、换位、收拢本轨"><i data-i="clock"></i>时序</button>
+ <em></em><button id="addText" title="在播放头处新建独立字幕"><i data-i="text"></i>字幕</button>
+ <button id="detach" title="将视频原声放在独立轨道"><i data-i="detach"></i>分离声音</button>
+ <button id="addTrack" title="添加视频、文字或声音轨道"><i data-i="plus"></i>轨道</button>
+ <em></em><button id="snap" class="on" title="拖动时吸附到播放头或片段边缘"><i data-i="magnet"></i>吸附</button>
+  </div><div id="zooms"><span id="numclips"></span><em></em>
+ <button id="min" title="缩小时间线"><i data-i="minus"></i></button><input id="zoomTL" type="range" aria-label="时间线缩放" min="1" max="10" value="1" step="0.1"><button id="max" title="放大时间线"><i data-i="plus"></i></button>
+ <button id="fit" title="时间线适应窗口"><i data-i="fit"></i></button>
+ </div></div>
+ <div class="tracks">
+ <div id="rail"><div class="ticks">时间线</div><div id="railRows"></div></div>
+ <div id="scroll"><div id="strip"><div id="ticks" class="ticks"></div>
+ <div id="rows"></div><div id="head"></div><div id="marker" hidden></div></div></div>
+ </div></section>
+<div id="messages" aria-live="polite"></div><dialog id="modal"></dialog>
+<script defer src="/core.js"></script><script defer src="/interface.js"></script><script defer src="/play.js"></script><script defer src="/timeline.js"></script><script defer src="/inspect.js"></script><script defer src="/app.js"></script></body></html>

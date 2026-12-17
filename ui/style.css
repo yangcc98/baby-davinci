@@ -1,0 +1,96 @@
+:root{--laneH:clamp(232px,34vh,390px);--a:#91e8ce;--panel:#1c1e24;--line:#30333c}
+body{min-width:980px}
+.top{background:#191b20}
+.brand small{font-size:12px;letter-spacing:.06em}
+main{grid-template-columns:clamp(218px,19%,346px) minmax(418px,1fr) clamp(298px,23.1%,387px)}
+.bar{padding:0 14px}
+.shelfFoot{font-size:11px;color:#a7afbb}
+.section{gap:10px;padding-bottom:14px}
+.card strong{font-size:12px}
+.card .mini{aspect-ratio:1.85}
+.viewMenu{gap:5px}
+#meter{display:flex;flex-direction:column;gap:3px;margin-right:7px}
+#meter b{width:57px;height:4px;background:#35393f;border-radius:1px;position:relative;overflow:hidden}
+#meter b:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#68c7b0 0 70%,#e7bd71 70% 92%,#f5756a 92%);clip-path:inset(0 calc(100% - var(--pk,0%)) 0 0)}
+#letter{cursor:grab}
+#tools{padding-bottom:20px;scrollbar-gutter:stable;padding-right:9px}
+.frameInfo{display:block;color:#8c98a9;font:11px/1.4 Consolas,'Microsoft YaHei';margin:-2px 0 9px}
+.editHead{padding-bottom:3px}
+.row{height:clamp(32px,4.1vh,42px);grid-template-columns:52px minmax(0,1fr) 53px;gap:10px}
+.row.animate{grid-template-columns:52px minmax(0,1fr) 53px 21px;gap:9px}
+.animate label{cursor:pointer}
+.animate.watch label,.animate label:hover{color:var(--a)}
+.diamond{color:#6a7481;padding:3px;width:22px;height:23px}
+.diamond svg{width:15px;height:15px}
+.diamond.keyed,.diamond.here{color:var(--a)}
+.diamond.here svg{fill:currentColor}
+.curveBox{padding:2px 0 7px;margin:9px 0 6px;border-top:1px solid var(--line)}
+.curveTop{display:flex;align-items:center;gap:5px;height:40px;font-size:12px}
+.curveNav{display:flex;align-items:center;gap:0}
+.curveNav svg{height:14px;width:14px}
+.opt{color:#d2d5db;padding:5px 0}.opt select{width:58%;font-size:12px}
+.checkOpt{display:flex;align-items:center;gap:6px;margin:6px 0 9px;font-size:12px}
+.checkOpt input{accent-color:var(--a)}
+.speedInfo{white-space:nowrap;font:12px Consolas;width:124px;color:var(--a)}
+#ramp{flex:1;min-width:80px}
+.ramp{margin-bottom:2px}
+.curveTop button{padding:4px;font-size:11px;color:#b0b8c5}
+.curveTop select{margin-left:auto;background:#2a3039;padding:3px 6px;color:#c8ceda;border:none;font-size:11px}
+#curve{height:clamp(62px,8.4vh,105px);width:100%;display:block;cursor:crosshair;border-radius:5px;background:#13161a;touch-action:none}
+.subhead{font-size:12px;margin-top:3px;padding-top:9px;color:#d0d5de}
+#tools .choice,#modal .choice{margin:8px 4px 8px 0;background:#30353e;color:var(--a);padding:9px 14px}
+#tools .choice:hover,#modal .choice:hover{background:#36544d}
+.toolbar{height:42px}
+.toolbar .on{color:var(--a);background:#263c39}
+.swapActions{display:flex;gap:6px;padding:6px 0 12px}
+.swapActions button{background:#30343d;flex:1;font-size:12px}
+.swapActions button:last-child{color:#f6b7a8}
+.timeline{--padL:142px;--unit:38px;--rh:25px}
+#rail{overflow:hidden;position:relative}
+#rail .ticks{z-index:4;line-height:25px;padding-left:13px;position:relative}
+#rail .lane{padding:0 8px 0 12px;font-size:11px;gap:3px}
+#rail .tid{font:600 12px Consolas;width:22px;color:var(--a)}
+#rail .laneName{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rail .lane button{padding:4px;color:#848e9c}
+#rail .lane button svg{width:14px;height:14px;color:inherit}
+#rail .lane .lit{color:#ffb482;background:#433530}
+#rail .captionTrack .tid{color:#f2c186}#rail .musicTrack .tid{color:#c6a3f7}
+#scroll{overflow:auto;position:relative}
+#strip{height:auto;min-height:100%;background:#17191e}
+#ticks{position:sticky;top:0;z-index:5}
+#head,#marker{z-index:6;bottom:auto}
+#strip .lane{border-top:1px solid #30343d;background:linear-gradient(180deg,#181a20,#181a20)}
+#strip .lane.dropzone{background:#22433e}
+#strip .lane.lockTrack{background:repeating-linear-gradient(135deg,#232730 0 3px,#181a20 3px 8px)}
+.lockTrack .shot{cursor:default}
+.disabledTrack .shot{opacity:.35}
+.lane.captionTrack{height:calc(.85 * var(--unit))}
+.lane.videoTrack{height:calc(1.33 * var(--unit))}
+.lane.musicTrack,.lane.audioTrack{height:var(--unit)}
+.shot{align-items:center;cursor:grab;background:#2d3943;border-radius:4px}
+#strip .shot.active{box-shadow:0 0 0 1px #050e10;outline:2px solid var(--a);outline-offset:-2px}
+#strip .bad{outline-color:#ff775a!important}
+.shot .clipname{top:4px;font-size:10.5px;line-height:16px;max-width:calc(100% - 13px);border:0;z-index:1;pointer-events:none;white-space:pre}
+.shot .frames{opacity:.92}
+#strip .shot .kf{position:absolute;bottom:5px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:#ffe093;box-shadow:0 0 1px 1px #37240388;border-radius:1px;cursor:pointer;z-index:4}
+.shot .grip{width:6px;z-index:5}
+.captionTrack .shot{background:#55402b;border:1px solid #755a3e}
+.captionTrack .shot .clipname{background:none;color:#f9d9a6;top:50%;transform:translateY(-50%);font-size:11px}
+.musicTrack .shot{background:#332948;border-color:#463c62}
+.audioTrack .shot{background:#17393e;border-color:#245158}
+.shot .waveform{opacity:.91}
+.musicTrack .shot .clipname,.audioTrack .shot .clipname{top:3px;font-size:10px;background:#10111c9e}
+.slope{position:absolute;top:0;bottom:0;background:#18202b99;pointer-events:none}
+.fi{left:0;clip-path:polygon(0 0,100% 0,0 100%)}
+.fo{right:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+#strip .shot.active:before,#strip .shot.active:after{height:15px}
+#messages{bottom:30px}
+@media(max-height:805px){
+ :root{--laneH:clamp(233px,33vh,275px)}
+ .row{height:31px}.bar{height:39px}.filter{padding:3px 12px 7px}
+ .timeline{--rh:22px}.toolbar{height:37px}#tools{padding-top:1px}
+ #curve{height:63px}.frameInfo{margin:0 0 4px}.curveTop{height:33px}
+ .slim{height:37px}.tabs{height:38px}.shelfFoot{padding:7px}
+}
+@media(max-width:1250px){#meter{display:none}.timeline{--padL:121px}#rail .lane{padding:0 5px 0 8px;gap:2px}#rail .tid{width:17px}.toolbar button{padding:4px 5px}.brand small{display:none}}
+@media(max-width:1100px){body{overflow:auto}main{grid-template-columns:206px minmax(422px,1fr) 288px}.viewMenu{gap:3px}.toolbar em{margin:0 3px}.live{font-size:11px}.row.animate{gap:6px}.toolbar #numclips{display:none}#previewQ{max-width:58px}.section{gap:9px}.bar{padding:0 8px}.live .led{display:none}}

@@ -1,0 +1,24 @@
+# Only distribute source and documentation. Never track local projects or exports.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/requirements.txt
+!/start.cmd
+!/start.py
+!/agent.py
+!/encode.py
+!/project.py
+!/runtime.py
+!/server.py
+!/tools/
+/tools/*
+!/tools/check.py
+!/tools/commands.cjs
+!/tools/smoke.py
+!/ui/
+/ui/*
+!/ui/*.js
+!/ui/*.css
+!/ui/index.html
+!/ui/logo.svg

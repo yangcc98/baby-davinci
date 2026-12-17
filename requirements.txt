@@ -1,0 +1,9 @@
+# CPython 3.10-3.13. Install in a project-specific virtual environment.
+fastapi==0.136.1
+starlette==1.0.0
+uvicorn==0.47.0
+numpy==2.2.6
+opencv-python-headless==4.13.0.92
+Pillow==11.3.0
+imageio-ffmpeg==0.6.0
+av==16.0.1
